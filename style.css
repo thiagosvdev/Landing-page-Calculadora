@@ -1,0 +1,680 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    min-width: none;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #000000;
+    background: linear-gradient(180deg, #000000 0%, #666666 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container{
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;    /* Centraliza verticalmente */
+    gap: 20px;               /* Espaço entre os cards */
+    padding: 20px;
+}
+
+.box_1{
+    width: 380px;
+    min-height: 300px;
+}
+
+.box_2{
+    width: 500px;
+    min-height: 360px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* ocultar box_2 por padrão (classe aplicada no HTML) */
+.box_2.hidden{
+    display: none !important;
+}
+
+/* animação de entrada/saída: fade + slide */
+.box_2{
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 320ms ease, transform 320ms ease;
+}
+.box_2.visible{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.box_1, .box_2{
+    background-color: #ffffff;
+    /* garante que não haja imagens de fundo herdadas */
+    background-image: none;
+    color: #000000;
+    /* sombra para separar do fundo escuro */
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    transition: 0.30s;
+    margin: 10px;
+}
+
+.title{
+    margin: 15px;
+}
+
+.form{
+    margin: 10px;
+}
+.nota1, .nota2{
+    padding: 10px; 
+    border-radius: 5px;
+    border: 1px solid gray;
+    transition: 0.30s;
+    width: 80%;
+}
+
+.p{
+    margin-bottom: 5px;
+}
+
+.bottom-result{
+    margin: 10px;
+    padding: 10px 35px;
+    cursor: pointer;
+    color: white;
+    background-color: rgb(64, 207, 107);
+    border: none;
+    transition: 0.30s;
+    border: 1px solid rgba(0, 0, 0, 0.308);
+}
+
+.logout-btn{
+    display: none;
+    padding:6px 12px;
+    background:#ff6b6b;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 200;
+}
+
+.logout-wrap{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+/* Login screen styles */
+#login-screen{
+    position: fixed;
+    inset: 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(0,0,0,0.45);
+    z-index: 50;
+}
+
+.login-card{
+    width: 320px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#login-form, #register-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.login-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+}
+
+.entrar_h2{
+    margin: 15px 0;
+}
+
+.form_inp{
+    width: 90%;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    transition: 0.30s;
+}
+
+.form_inp:hover{
+    border: 1px solid rgb(64, 207, 107);
+}
+.form_inp:hover{
+    box-shadow: 0 0 10px rgb(64, 207, 107);
+}
+
+.login-card input{
+    width: 90%;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.login-msg{
+    color: #c0392b;
+    height: 20px;
+}
+
+.apr-rpr{
+    margin: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HOVER ABAIXO */
+.box_1:hover:not(:has(.logout-btn:hover)):not(:has(.admin-btn:hover)){
+    box-shadow: 0 0 10px rgb(150, 64, 207);
+}
+
+.nota1:hover, .nota2:hover{
+    box-shadow: 0 0 10px rgb(64, 207, 107);
+}
+
+.bottom-result:hover{
+    box-shadow: 0 0 10px rgb(64, 207, 107);
+}
+
+.media-result{
+    padding: 5px;
+    margin: 10px;
+    background-color: rgba(64, 207, 107, 0.253);
+    border: 1px solid rgb(64, 207, 107);
+    transition: 0.20s;
+}
+
+.media-result:hover{
+    background-color: rgba(64, 207, 107, 0.418);
+}
+
+/*ABAIXO SO TEM O CONTAINER DE NOTAS DO PERIODO box_2*/
+
+.box_2, .box_2{
+    max-width: 100%;      /* Garante que nada seja maior que a caixa */
+    box-sizing: border-box; /* Garante que padding/border fiquem dentro da largura */
+}
+
+.Nota_1_materia{
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+}
+
+/* Estilos das matérias em box_2 */
+.materia{
+    padding: 10px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.box_2 .materia.full-span{
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+}
+
+.materia h4{
+    margin-bottom: 6px;
+}
+
+.materia .subject-name{
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.Nota_1_materia input{
+    padding: 8px;
+    margin: 0;
+    width: calc(50% - 6px);
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+.materia-actions{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.save-btn, .clear-btn{
+    padding:6px 10px;
+    border-radius:6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.save-btn{
+    background-color: rgb(64, 207, 107);
+    color: #fff;
+}
+
+.clear-btn{
+    background-color: #eee;
+}
+
+/* Hover específico dentro de box_2 */
+.box_2 .save-btn:hover{
+    background-color: rgb(50, 170, 90);
+}
+
+.box_2 .clear-btn:hover{
+    background-color: #e0e0e0;
+}
+
+.saved-msg{
+    font-size: 0.9rem;
+    color: green;
+    margin-left: 6px;
+}
+
+.admin-wrap{
+    position: fixed;
+    top: 12px;
+    right: 70px;
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+
+.admin-btn{
+    padding: 8px 16px;
+    background: #ff4444;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.admin-btn:hover{
+    background: #cc0000;
+}
+
+/* Estilos para a lista de usuários no admin */
+.user-list-container {
+    width: 100%;
+    text-align: left;
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.user-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.user-item:hover {
+    background-color: #f5f5f5;
+}
+
+.user-details {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #555;
+    word-break: break-all;
+    background: #f9f9f9;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* Estilos de Edição no Admin */
+.user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit-user-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.2s;
+    color: #666; /* Cor do contorno do lápis */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.edit-user-btn:hover {
+    background-color: #e0e0e0;
+    color: #000; /* Fica mais escuro no hover */
+}
+
+.user-edit-form {
+    margin-top: 10px;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.edit-input {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.edit-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.save-user-btn, .cancel-edit-btn {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.save-user-btn {
+    background-color: rgb(64, 207, 107);
+    color: white;
+}
+
+.cancel-edit-btn {
+    background-color: #ccc;
+    color: #333;
+}
+
+.edit-msg {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    display: none;
+    text-align: center;
+}
+
+.edit-msg.success {
+    display: block;
+    background-color: rgba(64, 207, 107, 0.2);
+    color: rgb(40, 160, 80);
+    border: 1px solid rgb(64, 207, 107);
+}
+
+.edit-msg.error {
+    display: block;
+    background-color: rgba(255, 68, 68, 0.2);
+    color: rgb(200, 40, 40);
+    border: 1px solid rgb(255, 68, 68);
+}
+
+/* Sidebar Admin (Gaveta Lateral) */
+.admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 300;
+    display: flex;
+    justify-content: flex-end; /* Alinha à direita */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.admin-sidebar-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.admin-sidebar {
+    width: 350px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    transform: translateX(100%); /* Começa fora da tela (direita) */
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.admin-sidebar-overlay.visible .admin-sidebar {
+    transform: translateX(0); /* Entra na tela */
+}
+
+.admin-sidebar .user-list-container {
+    flex: 1; /* Ocupa o espaço restante */
+    max-height: none;
+    overflow-y: auto;
+}
+
+/* Header e Menu de Usuário */
+#app-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between; /* Espalha menu e user icon */
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 150;
+    pointer-events: none;
+}
+
+.menu-btn {
+    color: white;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.menu-btn:hover { background: rgba(255,255,255,0.1); }
+
+.user-menu-container {
+    position: relative;
+    pointer-events: auto;
+}
+
+.user-icon-btn {
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: white;
+    color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.user-dropdown.show {
+    display: flex;
+}
+
+#header-username {
+    font-weight: bold;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+#header-logout-btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#header-logout-btn:hover {
+    background-color: #ff5252;
+}
+
+/* To-Do Sidebar Styles */
+.todo-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 299;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+.todo-overlay.visible { opacity: 1; visibility: visible; }
+
+.todo-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100%;
+    background: #fff;
+    z-index: 300;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+.todo-sidebar.visible { transform: translateX(0); }
+
+#todo-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+/* Accordion Items */
+.todo-subject-item {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 5px;
+}
+
+.todo-subject-header {
+    padding: 12px 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9f9f9;
+    border-radius: 4px;
+}
+.todo-subject-header:hover { background: #f0f0f0; }
+
+.todo-list-wrap {
+    display: none;
+    padding: 10px 5px;
+}
+.todo-list-wrap.open { display: block; }
+
+/* Task Input Area */
+.todo-input-group {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.todo-add-input {
+    flex: 1;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.todo-add-btn {
+    padding: 6px 10px;
+    background: rgb(64, 207, 107);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Task Items */
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.task-text { flex: 1; word-break: break-all; }
+.task-text.done { text-decoration: line-through; color: #888; }
+.task-del-btn { background: none; border: none; color: #ff4444; cursor: pointer; font-weight: bold; }
+.task-del-btn:hover { color: #cc0000; }
